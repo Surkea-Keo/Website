@@ -224,6 +224,40 @@
         </div>
     </footer>
 
+    <!-- Image Lightbox Modal -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <div class="lightbox-toolbar">
+            <span class="lightbox-counter" id="lightbox-counter">1 / 8</span>
+            <div class="lightbox-actions">
+                <button type="button" class="lightbox-btn" id="lightbox-zoom" aria-label="Zoom in">
+                    <i class="fas fa-search-plus"></i>
+                </button>
+                <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Close image viewer">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="lightbox-stage" id="lightbox-stage">
+            <img id="lightbox-img" class="lightbox-img" src="" alt="">
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="lightbox-footer">
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+            <a id="lightbox-verify" class="lightbox-verify-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                <i class="fas fa-external-link-alt"></i> Verify Certificate
+            </a>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
