@@ -78,19 +78,70 @@ body {
     pointer-events: none; /* Lets clicks pass through empty sides */
 }
 
+.nav-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    max-width: 100%;
+    background: var(--card-clay);
+    padding: 8px 12px 8px 22px;
+    border-radius: 50px;
+    box-shadow: var(--clay-shadow-main);
+    pointer-events: auto;
+}
+
+.nav-brand {
+    font-family: Verdana !important;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-brand:hover {
+    color: #e56b46;
+    transform: translateY(-1px);
+}
+
+.nav-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: var(--card-clay);
+    color: var(--text-dark);
+    font-size: 1.15rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--clay-shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+    background-color: var(--accent-peach);
+    color: var(--text-light);
+}
+
+.nav-toggle:active {
+    box-shadow: var(--clay-shadow-pressed);
+}
+
 .nav-links {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    max-width: 100%;
-    background: var(--card-clay);
-    padding: 8px 10px;
-    border-radius: 50px;
-    box-shadow: var(--clay-shadow-main);
+    gap: 6px;
+    padding-left: 14px;
+    border-left: 2px solid rgba(166, 180, 200, 0.35);
     list-style: none;
     white-space: nowrap;
-    pointer-events: auto;
 }
 
 .nav-links a {
@@ -100,10 +151,10 @@ body {
     gap: 6px;
     text-decoration: none;
     color: var(--text-dark);
-    font-weight: 700;
-    font-size: 0.9rem;
+    font-weight: 600;
+    font-size: 1.2rem;
     letter-spacing: 0.1px;
-    padding: 8px 16px;
+    padding: 8px 14px;
     border-radius: 25px;
     transition: all 0.2s ease;
 }
@@ -115,26 +166,10 @@ body {
     transform: translateY(-2px);
 }
 
-.logo {
-    display: block;
-    width: fit-content;
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 700;
-    padding: 10px 24px;
-    margin-top: 60px;
-    margin: 60px auto 0 auto;
-    text-align: center;
-    
-    background-color: var(--card-clay);
-    border-radius: 30px;
-    box-shadow: var(--clay-shadow-sm);
-}
-
 /* --- Hero Section --- */
 .hero-header {
     position: relative;
-    padding-top: 60px;
+    padding-top: 100px;
     padding-bottom: 40px;
 }
 
@@ -530,43 +565,6 @@ body {
     }
 }
 
-/* Mobile: centered icon-only Claymorphism pill */
-@media (max-width: 680px) {
-    .navbar {
-        top: 14px;
-        padding: 0 12px;
-    }
-
-    .nav-links {
-        gap: 6px;
-        padding: 6px 8px;
-    }
-
-    .nav-links a {
-        position: relative;
-        width: 44px;
-        height: 44px;
-        padding: 0;
-        gap: 0;
-        border-radius: 50%;
-        font-size: 1.05rem;
-    }
-
-    /* Visually hide text labels while keeping them accessible to screen readers */
-    .nav-links a span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        clip-path: inset(50%);
-        white-space: nowrap;
-        border: 0;
-    }
-}
-
 /* Loading Screen Clay Style */
 #loading-screen {
     position: fixed;
@@ -847,7 +845,7 @@ body.lightbox-open {
     opacity: 0.95;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 868px) {
     .lightbox {
         padding: 12px;
     }
@@ -889,5 +887,104 @@ body.lightbox-open {
 
     .lightbox-caption {
         font-size: 0.88rem;
+    }
+}
+
+/* Tablet: slightly more compact pill with icons + labels */
+.nav-links {
+    gap: 3px;
+    padding: 6px 8px;
+}
+
+.nav-links a {
+    gap: 5px;
+    padding: 7px 10px;
+    font-size: 0.82rem;
+}
+
+/* Small devices: brand + menu toggle with Claymorphism dropdown */
+@media (max-width: 768px) {
+    .hero-header {
+        padding-top: 68px;
+    }
+
+    .navbar {
+        top: 14px;
+        padding: 0 14px;
+    }
+
+    .nav-container {
+        width: 100%;
+        max-width: 480px;
+        padding: 8px 10px 8px 22px;
+        border-radius: 50px;
+    }
+
+    .nav-brand {
+        font-size: 1.7rem;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        flex-shrink: 0;
+    }
+
+.nav-links {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: auto;
+        right: 0;
+        width: 50%;
+        min-width: 200px;
+        max-width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+        padding: 14px;
+        border-left: none;
+        border-radius: 28px;
+        background: var(--card-clay);
+        box-shadow: var(--clay-shadow-main);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px) scale(0.98);
+        transform-origin: top right;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+    }
+
+    .navbar.menu-open .nav-links {
+        left: auto;
+        right: 0;
+        width: 50%;
+        min-width: 200px;
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 12px 18px;
+        font-size: 0.98rem;
+        border-radius: 18px;
+    }
+
+    .nav-links a i {
+        width: 20px;
+        text-align: center;
+    }
+
+    .nav-links a:hover {
+        transform: none;
     }
 }
