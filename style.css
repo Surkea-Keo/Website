@@ -103,7 +103,7 @@ body {
 }
 
 .nav-brand:hover {
-    color: var(--accent-peach);
+    color: var(--accent-purple);
     transform: translateY(-1px);
 }
 
@@ -251,7 +251,7 @@ body {
     font-family: var(--font-heading);
     font-size: 1.3rem;
     font-weight: 700;
-    color: #e56b46;
+    color: var(--accent-purple);
 }
 
 .social-icons {
