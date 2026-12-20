@@ -1,4 +1,66 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Mobile Navbar Menu Toggle
+    const navbar = document.querySelector('.navbar');
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    if (navbar && navToggle && navLinks) {
+        const navToggleIcon = navToggle.querySelector('i');
+
+        const setMenuOpen = (isOpen) => {
+            navbar.classList.toggle('menu-open', isOpen);
+            navToggle.setAttribute('aria-expanded', String(isOpen));
+            navToggle.setAttribute(
+                'aria-label',
+                isOpen ? 'Close navigation menu' : 'Toggle navigation menu'
+            );
+            if (navToggleIcon) {
+                navToggleIcon.classList.toggle('fa-bars', !isOpen);
+                navToggleIcon.classList.toggle('fa-times', isOpen);
+            }
+        };
+
+        navToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setMenuOpen(!navbar.classList.contains('menu-open'));
+        });
+
+        // Close menu when clicking a link inside the navbar
+        navbar.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                setMenuOpen(false);
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (navbar.classList.contains('menu-open') && !navbar.contains(e.target)) {
+                setMenuOpen(false);
+            }
+        });
+
+        // Close menu on Escape (unless the lightbox is open)
+        document.addEventListener('keydown', (e) => {
+            if (
+                e.key === 'Escape' &&
+                !document.body.classList.contains('lightbox-open') &&
+                navbar.classList.contains('menu-open')
+            ) {
+                setMenuOpen(false);
+                navToggle.focus();
+            }
+        });
+
+        // Reset menu state when resizing back to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768 && navbar.classList.contains('menu-open')) {
+                setMenuOpen(false);
+            }
+        });
+    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
     // FAQ Accordion Toggle Functionality
     const faqItems = document.querySelectorAll('.faq-item');
 
