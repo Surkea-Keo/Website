@@ -109,8 +109,8 @@ body {
 
 .nav-toggle {
     display: none;
-    width: 42px;
-    height: 42px;
+    width: 54px;
+    height: 54px;
     border: none;
     border-radius: 50%;
     background: var(--card-clay);
