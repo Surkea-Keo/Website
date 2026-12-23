@@ -210,7 +210,7 @@ body {
 }
 
 .sub-heading {
-    font-size: 5rem;
+    font-size: 4rem;
     font-weight: 700;
     color: var(--text-dark);
     line-height: 1;
@@ -1001,7 +1001,7 @@ body.lightbox-open {
     }
 
     .nav-brand {
-        font-size: 1.5rem;
+        font-size: 1.3rem;
     }
 
     .nav-toggle {
