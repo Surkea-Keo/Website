@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Reset menu state when resizing back to desktop
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 768 && navbar.classList.contains('menu-open')) {
+            if (window.innerWidth > 868 && navbar.classList.contains('menu-open')) {
                 setMenuOpen(false);
             }
         });
@@ -287,19 +287,83 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Simulates / tracks progress percentage smooth transition
-let progress = 0;
 const progressBar = document.getElementById('progress-bar');
 const counter = document.getElementById('loading-counter');
+const loadingScreen = document.getElementById('loading-screen');
 
-const interval = setInterval(() => {
-  progress += Math.floor(Math.random() * 15) + 5;
-  if (progress >= 100) {
-    progress = 100;
-    clearInterval(interval);
-    setTimeout(() => {
-      document.getElementById('loading-screen').classList.add('hidden');
-    }, 300);
-  }
-  progressBar.style.width = `${progress}%`;
-  counter.textContent = `${progress}%`;
-}, 100);
+if (progressBar && counter && loadingScreen) {
+    let progress = 0;
+    const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 15) + 5;
+        if (progress >= 100) {
+            progress = 100;
+            clearInterval(interval);
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+            }, 300);
+        }
+        progressBar.style.width = `${progress}%`;
+        counter.textContent = `${progress}%`;
+    }, 100);
+}
+
+// Hero Typewriter Text Animation
+const typingEl = document.getElementById('typing-text');
+
+if (typingEl) {
+    const roles = [
+        'a Developer',
+        'a Designer',
+        'an IT Student',
+        'a Space Enthusiast',
+        'a Sky Gazer',
+        'a Cyclist',
+        'an Adventurer',
+        'a Gamer',
+        'a Nature Lover'
+    ];
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+        typingEl.textContent = roles[0];
+    } else {
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        const typeSpeed = 90;
+        const deleteSpeed = 50;
+        const pauseAfterType = 1600;
+        const pauseBeforeNext = 350;
+
+        const typeLoop = () => {
+            const currentRole = roles[roleIndex];
+
+            if (!isDeleting) {
+                charIndex++;
+                typingEl.textContent = currentRole.slice(0, charIndex);
+
+                if (charIndex === currentRole.length) {
+                    isDeleting = true;
+                    setTimeout(typeLoop, pauseAfterType);
+                    return;
+                }
+                setTimeout(typeLoop, typeSpeed);
+            } else {
+                charIndex--;
+                typingEl.textContent = currentRole.slice(0, charIndex);
+
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    setTimeout(typeLoop, pauseBeforeNext);
+                    return;
+                }
+                setTimeout(typeLoop, deleteSpeed);
+            }
+        };
+
+        typeLoop();
+    }
+}
