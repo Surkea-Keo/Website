@@ -1,138 +1,1211 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me | Surkea Keo</title>
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="logopages.png" type="image/x-icon">
-</head>
-<body class="about-me-page">
-    <!-- Floating Navigation -->
-    <nav class="navbar animate-on-scroll" aria-label="Primary navigation">
-        <div class="nav-container">
-            <a href="index.html" class="nav-brand">SURKEA.WEBSITE</a>
+/* --- Global Styles --- */
+:root {
+    --bg-clay: #e0e5ec;
+    --card-clay: #e8ecf2;
+    --text-dark: #2d3748;
+    --text-muted: #718096;
+    --text-light: #ffffff;
+    --accent-peach: #ff9b71;
+    --accent-purple: #cbb4f6;
+    --accent-blue: #a3c4f3;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
 
-            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-                <i class="fas fa-bars" aria-hidden="true"></i>
-            </button>
+    /* Claymorphism Shadow Utilities */
+    --clay-shadow-main:
+        12px 12px 24px rgba(166, 180, 200, 0.7),
+        -12px -12px 24px rgba(255, 255, 255, 0.9),
+        inset -4px -4px 8px rgba(166, 180, 200, 0.4),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.9);
 
-            <ul class="nav-links" id="nav-links">
-                <li><a href="about-me.html" aria-current="page"><i class="fas fa-user"></i> <span>About me</span></a></li>
-                <li><a href="about-me.html#skills"><i class="fas fa-code"></i> <span>Skills & Hobbies</span></a></li>
-                <li><a href="index.html#certifications"><i class="fas fa-certificate"></i> <span>Credentials</span></a></li>
-                <li><a href="index.html#space"><i class="fas fa-rocket"></i> <span>Space</span></a></li>
-                <li><a href="index.html#travel"><i class="fas fa-biking"></i> <span>Travel</span></a></li>
-                <li><a href="index.html#faq"><i class="fas fa-question-circle"></i> <span>FAQ</span></a></li>
-                <li><a href="index.html#contact"><i class="fas fa-envelope"></i> <span>Contact</span></a></li>
-            </ul>
-        </div>
-    </nav>
+    --clay-shadow-sm:
+        6px 6px 12px rgba(166, 180, 200, 0.6),
+        -6px -6px 12px rgba(255, 255, 255, 0.9),
+        inset -2px -2px 5px rgba(166, 180, 200, 0.3),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.8);
 
-    <main>
-        <!-- About Me Section -->
-        <section id="about-me" class="travel-section">
-            <div class="container">
-                <h2 class="section-heading animate-on-scroll"><i class="fas fa-user"></i> About Me</h2>
+    --clay-shadow-pressed:
+        inset 4px 4px 8px rgba(166, 180, 200, 0.7),
+        inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+}
 
-                <div class="travel-card animate-on-scroll">
-                    <div class="travel-img-wrapper">
-                        <img src="surkea2.webp" alt="Surkea Keo Profile Photo">
-                    </div>
-                    <div class="travel-info">
-                        <p>
-                            Hello! I'm <strong>Surkea Keo</strong>, a student of Information Technology at <span id="istad">Institute of Science and Technology Advanced Development - ISTAD</span>. I love exploring new technologies, building innovative solutions, and sharing my knowledge with the community. In my free time, I enjoy traveling, stargazing, and engaging in outdoor adventures.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        <!-- Skills & Hobbies Section -->
-        <section id="skills" class="travel-section">
-            <div class="container">
-                <h2 class="section-heading animate-on-scroll"><i class="fas fa-code"></i> Skills &amp; Hobbies</h2>
+html {
+    scroll-behavior: smooth;
+}
 
-                <div class="travel-card skills-card animate-on-scroll">
-                    <div class="skills-group">
-                        <h3 class="skills-title"><i class="fas fa-laptop-code"></i> Tech &amp; Creative</h3>
-                        <ul class="skill-tags">
-                            <li><i class="fab fa-html5"></i> HTML5</li>
-                            <li><i class="fab fa-css3-alt"></i> CSS3 (Learning)</li>
-                            <li><i class="fab fa-js"></i> JavaScript (Learning)</li>
-                            <li><i class="fab fa-python"></i> Python (Learning)</li>
-                            <li><i class="fas fa-brain"></i> Prompt Engineering</li>
-                            <li><i class="fas fa-robot"></i> AI &amp; Robotics</li>
-                            <li><i class="fas fa-brush"></i> UX/UI Design</li>
-                            <li><i class="fas fa-palette"></i> Canva Design</li>
-                            <li><i class="fas fa-code-branch"></i> GitHub Pages</li>
-                        </ul>
-                    </div>
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-clay);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
 
-                    <div class="skills-group">
-                        <h3 class="skills-title"><i class="fas fa-compass"></i> Hobbies &amp; Interests</h3>
-                        <ul class="skill-tags hobby-tags">
-                            <li><i class="fas fa-user-astronaut"></i> Astronomy &amp; Space</li>
-                            <li><i class="fas fa-camera"></i> Night-Sky Photography</li>
-                            <li><i class="fas fa-biking"></i> Cycling</li>
-                            <li><i class="fas fa-running"></i> Running</li>
-                            <li><i class="fas fa-swimmer"></i> Swimming</li>
-                            <li><i class="fas fa-microchip"></i> Microchips &amp; Quantum Tech</li>
-                            <li><i class="fas fa-gamepad"></i> Video Games</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
 
-    <!-- Image Lightbox Modal -->
-    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
-        <div class="lightbox-toolbar">
-            <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
-            <div class="lightbox-actions">
-                <button type="button" class="lightbox-btn" id="lightbox-zoom" aria-label="Zoom in">
-                    <i class="fas fa-search-plus"></i>
-                </button>
-                <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Close image viewer">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-        </div>
+/* --- Scroll Reveal Animation Classes --- */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
 
-        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image" hidden>
-            <i class="fas fa-chevron-left"></i>
-        </button>
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
 
-        <div class="lightbox-stage" id="lightbox-stage">
-            <img id="lightbox-img" class="lightbox-img" src="" alt="">
-        </div>
+/* --- Floating Responsive Navbar --- */
+.navbar {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+    z-index: 9999;
+    pointer-events: none;
+}
 
-        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image" hidden>
-            <i class="fas fa-chevron-right"></i>
-        </button>
+.nav-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    max-width: 100%;
+    background: var(--card-clay);
+    padding: 8px 12px 8px 20px;
+    border-radius: 50px;
+    box-shadow: var(--clay-shadow-main);
+    pointer-events: auto;
+}
 
-        <div class="lightbox-footer">
-            <p class="lightbox-caption" id="lightbox-caption"></p>
-            <a id="lightbox-verify" class="lightbox-verify-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
-                <i class="fas fa-external-link-alt"></i> Verify Certificate
-            </a>
-        </div>
-    </div>
-    <footer id="contact" class="footer animate-on-scroll">
-        <div class="container">
-            <a class="home-link" href="index.html">
-                <i class="fas fa-home"></i> Home Pages
-            </a>
-        </div>
-    </footer>
+.nav-brand {
+    font-family: Verdana, sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
 
-    <script src="script.js"></script>
-</body>
-</html>
+.nav-brand:hover {
+    color: var(--accent-purple);
+    transform: translateY(-1px);
+}
+
+.nav-toggle {
+    display: none;
+    width: 54px;
+    height: 54px;
+    border: none;
+    border-radius: 50%;
+    background: var(--card-clay);
+    color: var(--text-dark);
+    font-size: 1.15rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--clay-shadow-sm);
+    transition: all 0.2s ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+    background-color: var(--accent-peach);
+    color: var(--text-light);
+}
+
+.nav-toggle:active {
+    box-shadow: var(--clay-shadow-pressed);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding-left: 12px;
+    border-left: 2px solid rgba(166, 180, 200, 0.35);
+    list-style: none;
+    white-space: nowrap;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.1px;
+    padding: 8px 11px;
+    border-radius: 25px;
+    transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--text-light);
+    background-color: var(--accent-peach);
+    box-shadow: var(--clay-shadow-sm);
+    transform: translateY(-2px);
+}
+
+.nav-links a:active {
+    box-shadow: var(--clay-shadow-pressed);
+    transform: translateY(0);
+}
+
+/* --- Hero Section --- */
+.home-page {
+    position: relative;
+    padding-top: 100px;
+    padding-bottom: 40px;
+}
+
+.grid-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: 32px 32px;
+    background-image:
+        linear-gradient(to right, rgba(200, 210, 225, 0.4) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(200, 210, 225, 0.4) 1px, transparent 1px);
+    z-index: -1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 600px;
+}
+
+.sub-heading {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1;
+    font-family: "Bebas Neue", sans-serif;
+}
+
+.main-heading {
+    font-size: 6rem;
+    font-weight: 700;
+    font-family: "Bebas Neue", sans-serif;
+    font-style: italic;
+    color: rgb(235, 155, 255);
+    margin-bottom: 20px;
+    line-height: 1.1;
+    text-shadow: 2px 2px 4px rgb(143, 0, 175);
+}
+
+.typing-card {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 82px;
+    background-color: var(--card-clay);
+    padding: 20px 28px;
+    border-radius: 35px;
+    box-shadow: var(--clay-shadow-main);
+    margin-bottom: 25px;
+}
+
+.typing-line {
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 3.8vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--text-dark);
+}
+
+.typing-text {
+    color: #e56b46;
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.1em;
+    background-color: var(--accent-peach);
+    border-radius: 2px;
+    margin-left: 3px;
+    vertical-align: -0.14em;
+    animation: cursorBlink 0.75s step-end infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hero-socials {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.social-label {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color:  var(--text-dark);
+    margin-left: 33px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    width: 54px;
+    height: 54px;
+    background-color: var(--card-clay);
+    color: var(--text-dark);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.6rem;
+    box-shadow: var(--clay-shadow-sm);
+    transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.social-icons a:hover {
+    transform: translateY(-4px) scale(1.05);
+    background-color: var(--accent-purple);
+    color: var(--text-light);
+    box-shadow: var(--clay-shadow-main);
+}
+
+.social-icons a:active {
+    box-shadow: var(--clay-shadow-pressed);
+    transform: translateY(0);
+}
+
+/* Clay Avatar Frame with Floating Animation */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.hero-image-container {
+    flex: 0 0 300px;
+    display: flex;
+    justify-content: center;
+}
+
+.avatar-frame {
+    width: 340px;
+    height: 360px;
+    background-color: white;
+    border-radius: 100px 100px 70px 70px;
+    overflow: hidden;
+    padding: 5px;
+    box-shadow:
+        15px 15px 30px rgba(166, 180, 200, 0.8),
+        -15px -15px 30px rgba(255, 255, 255, 0.9),
+        inset -6px -6px 12px rgba(0, 0, 0, 0.15),
+        inset 6px 6px 12px rgba(255, 255, 255, 0.6);
+    animation: float 2s ease-in-out infinite;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 90px 90px 60px 60px;
+}
+
+/* --- Section Title --- */
+.section-heading {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    color: var(--text-dark);
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--card-clay);
+    border-radius: 30px;
+    box-shadow: var(--clay-shadow-sm);
+}
+
+/* --- Travel / Cards Section --- */
+.travel-section {
+    padding-top: 80px;
+    padding-bottom: 40px;
+    background-color: var(--bg-clay);
+}
+
+.travel-card {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 50px;
+    background-color: var(--card-clay);
+    padding: 30px;
+    border-radius: 40px;
+    box-shadow: var(--clay-shadow-main);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.travel-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        16px 16px 30px rgba(166, 180, 200, 0.8),
+        -16px -16px 30px rgba(255, 255, 255, 0.9),
+        inset -4px -4px 8px rgba(166, 180, 200, 0.4),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.9);
+}
+
+.travel-img-wrapper {
+    position: relative;
+    flex: 0 0 45%;
+    border-radius: 28px;
+    overflow: hidden;
+    padding: 8px;
+    background: var(--card-clay);
+    box-shadow: var(--clay-shadow-sm);
+}
+
+.travel-img-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 20px;
+    transition: transform 0.4s ease;
+}
+
+.travel-card:hover .travel-img-wrapper img {
+    transform: scale(1.03);
+}
+
+.travel-info {
+    flex: 1;
+}
+
+.travel-info p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* --- FAQ Section --- */
+.faq-section {
+    padding-top: 60px;
+    padding-bottom: 100px;
+    background-color: var(--bg-clay);
+}
+
+.faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.faq-item {
+    background-color: var(--card-clay);
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: var(--clay-shadow-main);
+    transition: all 0.3s ease;
+}
+
+.faq-question {
+    width: 100%;
+    padding: 22px 32px;
+    background: none;
+    border: none;
+    outline: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    cursor: pointer;
+    text-align: left;
+}
+
+.faq-icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--card-clay);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e56b46;
+    font-size: 1.1rem;
+    box-shadow: var(--clay-shadow-sm);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+    background-color: var(--accent-peach);
+    color: #ffffff;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+    padding: 0 32px;
+    color: #4a5568;
+    font-weight: 600;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 180px;
+    padding: 0 32px 25px 32px;
+}
+
+/* --- Footer Section --- */
+.footer {
+    background-color: var(--card-clay);
+    color: var(--text-dark);
+    padding: 60px 0 30px 0;
+    text-align: center;
+    border-radius: 50px 50px 0 0;
+    box-shadow: 0 -15px 30px rgba(166, 180, 200, 0.5);
+}
+
+.contact-me {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    padding-bottom: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.contact-sub {
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.email-address {
+    display: inline-block;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #e56b46;
+    text-decoration: none;
+    padding: 10px 24px;
+    background-color: var(--bg-clay);
+    border-radius: 30px;
+    box-shadow: var(--clay-shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.email-address:hover {
+    transform: translateY(-2px);
+    background-color: var(--accent-peach);
+    color: var(--text-light);
+}
+
+.footer-socials {
+    justify-content: center;
+    margin-bottom: 35px;
+    margin-top: 15px;
+}
+
+.copyright {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+/* --- Loading Screen Clay Style --- */
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-clay);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.progress-box {
+    width: 280px;
+    height: 18px;
+    background: var(--card-clay);
+    border-radius: 20px;
+    padding: 3px;
+    box-shadow: var(--clay-shadow-pressed);
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-peach), var(--accent-purple));
+    border-radius: 20px;
+    transition: width 0.2s ease-out;
+}
+
+.counter {
+    margin-top: 18px;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* --- Clickable Image Hints & Lightbox Viewer --- */
+.travel-img-wrapper img,
+.avatar-frame .profile-photo {
+    cursor: zoom-in;
+}
+
+.about-me-page .avatar-frame .profile-photo {
+    cursor: default;
+}
+
+.travel-img-wrapper::after {
+    content: "\f00e";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(232, 236, 242, 0.92);
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.travel-img-wrapper:hover::after,
+.travel-img-wrapper:focus-within::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@media (hover: none) {
+    .travel-img-wrapper::after {
+        opacity: 0.85;
+        transform: scale(1);
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
+body.lightbox-open {
+    overflow: hidden;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background: rgba(23, 29, 39, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-toolbar {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+.lightbox-counter {
+    color: #ffffff;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.lightbox-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.lightbox-btn,
+.lightbox-nav {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: var(--card-clay);
+    color: var(--text-dark);
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.lightbox-btn:hover,
+.lightbox-nav:hover {
+    background: var(--accent-peach);
+    color: var(--text-light);
+    transform: scale(1.06);
+}
+
+.lightbox-btn:active,
+.lightbox-nav:active {
+    transform: scale(0.96);
+}
+
+.lightbox-stage {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    overflow: auto;
+    padding: 14px 56px;
+    margin: 8px 0;
+    -webkit-overflow-scrolling: touch;
+}
+
+.lightbox-img {
+    margin: auto;
+    flex-shrink: 0;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    cursor: zoom-in;
+    transform: scale(0.92);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.lightbox.open .lightbox-img {
+    transform: scale(1);
+}
+
+.lightbox.is-zoomed .lightbox-img {
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+}
+
+.lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+}
+
+.lightbox-nav:hover {
+    transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-nav:active {
+    transform: translateY(-50%) scale(0.96);
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+.lightbox-footer {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+.lightbox-caption {
+    color: #f1f5f9;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.lightbox-verify-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--accent-peach);
+    color: var(--text-light);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.lightbox-verify-btn[hidden] {
+    display: none;
+}
+
+.lightbox-verify-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+}
+
+/* --- About Me Section --- */
+#about-me {
+    position: relative;
+    max-width: 1120px;
+    margin: 0% auto;
+}
+
+.bio-about-me {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--card-clay);
+    padding: 28px;
+    border-radius: 35px;
+    box-shadow: var(--clay-shadow-main);
+}
+
+#istad {
+    color: rgb(249, 124, 145);
+    font-weight: 800;
+}
+
+/* --- Compact Desktop Navbar (869px - 1200px) --- */
+@media (max-width: 1200px) {
+    .home-page {
+        padding-top: 86px;
+    }
+
+    .navbar {
+        top: 14px;
+        padding: 0 16px;
+    }
+
+    .nav-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 8px 12px 8px 22px;
+        border-radius: 50px;
+    }
+
+    .nav-brand {
+        font-size: 1.5rem;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: auto;
+        right: 0;
+        width: 25%;
+        min-width: 220px;
+        max-width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+        padding: 14px;
+        border-left: none;
+        border-radius: 28px;
+        background: var(--card-clay);
+        box-shadow: var(--clay-shadow-main);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px) scale(0.98);
+        transform-origin: top right;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+    }
+
+    .navbar.menu-open .nav-links {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 12px 18px;
+        font-size: 1rem;
+        border-radius: 18px;
+    }
+
+    .nav-links a i {
+        width: 20px;
+        text-align: center;
+    }
+
+    .nav-links a:hover {
+        transform: none;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-socials {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .social-label {
+        display: flex;
+        margin-left: 0;
+    }
+
+    .hero-image-container {
+        margin-top: 20px;
+    }
+
+    .travel-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .travel-img-wrapper {
+        width: 100%;
+    }
+
+    .skills-card {
+        text-align: left;
+    }
+
+    .skills-group + .skills-group {
+        padding-top: 24px;
+        border-top: 2px solid rgba(166, 180, 200, 0.35);
+    }
+
+    .typing-card {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+/* --- Mobile & Tablet (868px and below) --- */
+@media (max-width: 868px) {
+    .home-page {
+        padding-top: 86px;
+    }
+
+    .navbar {
+        top: 14px;
+        padding: 0 16px;
+    }
+
+    .nav-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 8px 12px 8px 22px;
+        border-radius: 50px;
+    }
+
+    .nav-brand {
+        font-size: 1.5rem;
+    }
+
+    .nav-toggle {
+        display: inline-flex;
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: auto;
+        right: 0;
+        width: 25%;
+        min-width: 220px;
+        max-width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+        padding: 14px;
+        border-left: none;
+        border-radius: 28px;
+        background: var(--card-clay);
+        box-shadow: var(--clay-shadow-main);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px) scale(0.98);
+        transform-origin: top right;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+    }
+
+    .navbar.menu-open .nav-links {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 12px 18px;
+        font-size: 1rem;
+        border-radius: 18px;
+    }
+
+    .nav-links a i {
+        width: 20px;
+        text-align: center;
+    }
+
+    .nav-links a:hover {
+        transform: none;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-socials {
+        justify-content: center;
+        flex-direction: column;
+    }
+
+    .social-label {
+        display: flex;
+        margin-left: 0;
+    }
+
+    .hero-image-container {
+        margin-top: 20px;
+    }
+
+    .travel-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .travel-img-wrapper {
+        width: 100%;
+    }
+
+    .skills-card {
+        text-align: left;
+    }
+
+    .skills-group + .skills-group {
+        padding-top: 24px;
+        border-top: 2px solid rgba(166, 180, 200, 0.35);
+    }
+
+    .typing-line {
+        font-family: var(--font-heading);
+        font-size: clamp(1.7rem, 4vw, 1.85rem);
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--text-dark);
+    }
+}
+
+/* --- Hide unused lightbox arrows when only 1 image exists --- */
+.lightbox-nav[hidden] {
+    display: none;
+}
+
+/* --- About Me & Skills Sections --- */
+@media (min-width: 869px) {
+    .about-me-page .travel-img-wrapper {
+        flex: 0 0 36%;
+    }
+}
+
+#istad {
+    color: rgb(249, 124, 145);
+    font-weight: 800;
+}
+
+.skills-section {
+    padding-top: 10px;
+    padding-bottom: 80px;
+}
+
+.skills-card {
+    align-items: flex-start;
+}
+
+.skills-group {
+    flex: 1;
+    width: 100%;
+}
+
+.skills-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skills-title i {
+    color: var(--accent-peach);
+}
+
+.skill-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.skill-tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background-color: var(--bg-clay);
+    color: var(--text-dark);
+    font-size: 1.125rem;
+    font-weight: 600;
+    box-shadow: var(--clay-shadow-sm);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.skill-tags li:hover {
+    transform: translateY(-2px);
+    background-color: var(--accent-peach);
+    color: var(--text-light);
+}
+
+.hobby-tags li:hover {
+    background-color: var(--accent-purple);
+    color: var(--text-light);
+}
+
+.home-link {
+    display: inline-block;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 25px;
+    color: #e56b46;
+    text-decoration: none;
+    padding: 10px 24px;
+    background-color: var(--bg-clay);
+    border-radius: 30px;
+    box-shadow: var(--clay-shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.home-link:hover {
+    transform: translateY(-2px);
+    background-color: var(--accent-peach);
+    color: var(--text-light);
+}
