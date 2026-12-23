@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Surkea Keo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="logopages.png" type="image/x-icon">
+</head>
+<body class="about-me-page">
+    <!-- Floating Navigation -->
+    <nav class="navbar animate-on-scroll" aria-label="Primary navigation">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">SURKEA.WEBSITE</a>
+
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="about-me.html" aria-current="page"><i class="fas fa-user"></i> <span>About me</span></a></li>
+                <li><a href="about-me.html#skills"><i class="fas fa-code"></i> <span>Skills & Hobbies</span></a></li>
+                <li><a href="index.html#certifications"><i class="fas fa-certificate"></i> <span>Credentials</span></a></li>
+                <li><a href="index.html#space"><i class="fas fa-rocket"></i> <span>Space</span></a></li>
+                <li><a href="index.html#travel"><i class="fas fa-biking"></i> <span>Travel</span></a></li>
+                <li><a href="index.html#faq"><i class="fas fa-question-circle"></i> <span>FAQ</span></a></li>
+                <li><a href="index.html#contact"><i class="fas fa-envelope"></i> <span>Contact</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- About Me Section -->
+        <section id="about-me" class="travel-section">
+            <div class="container">
+                <h2 class="section-heading animate-on-scroll"><i class="fas fa-user"></i> About Me</h2>
+
+                <div class="travel-card animate-on-scroll">
+                    <div class="travel-img-wrapper">
+                        <img src="surkea2.webp" alt="Surkea Keo Profile Photo">
+                    </div>
+                    <div class="travel-info">
+                        <p>
+                            Hello! I'm <strong>Surkea Keo</strong>, a student of Information Technology at <span id="istad">Institute of Science and Technology Advanced Development - ISTAD</span>. I love exploring new technologies, building innovative solutions, and sharing my knowledge with the community. In my free time, I enjoy traveling, stargazing, and engaging in outdoor adventures.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Hobbies Section -->
+        <section id="skills" class="travel-section">
+            <div class="container">
+                <h2 class="section-heading animate-on-scroll"><i class="fas fa-code"></i> Skills &amp; Hobbies</h2>
+
+                <div class="travel-card skills-card animate-on-scroll">
+                    <div class="skills-group">
+                        <h3 class="skills-title"><i class="fas fa-laptop-code"></i> Tech &amp; Creative</h3>
+                        <ul class="skill-tags">
+                            <li><i class="fab fa-html5"></i> HTML5</li>
+                            <li><i class="fab fa-css3-alt"></i> CSS3 (Learning)</li>
+                            <li><i class="fab fa-js"></i> JavaScript (Learning)</li>
+                            <li><i class="fab fa-python"></i> Python (Learning)</li>
+                            <li><i class="fas fa-brain"></i> Prompt Engineering</li>
+                            <li><i class="fas fa-robot"></i> AI &amp; Robotics</li>
+                            <li><i class="fas fa-brush"></i> UX/UI Design</li>
+                            <li><i class="fas fa-palette"></i> Canva Design</li>
+                            <li><i class="fas fa-code-branch"></i> GitHub Pages</li>
+                        </ul>
+                    </div>
+
+                    <div class="skills-group">
+                        <h3 class="skills-title"><i class="fas fa-compass"></i> Hobbies &amp; Interests</h3>
+                        <ul class="skill-tags hobby-tags">
+                            <li><i class="fas fa-user-astronaut"></i> Astronomy &amp; Space</li>
+                            <li><i class="fas fa-camera"></i> Night-Sky Photography</li>
+                            <li><i class="fas fa-biking"></i> Cycling</li>
+                            <li><i class="fas fa-running"></i> Running</li>
+                            <li><i class="fas fa-swimmer"></i> Swimming</li>
+                            <li><i class="fas fa-microchip"></i> Microchips &amp; Quantum Tech</li>
+                            <li><i class="fas fa-gamepad"></i> Video Games</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Image Lightbox Modal -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
+        <div class="lightbox-toolbar">
+            <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+            <div class="lightbox-actions">
+                <button type="button" class="lightbox-btn" id="lightbox-zoom" aria-label="Zoom in">
+                    <i class="fas fa-search-plus"></i>
+                </button>
+                <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Close image viewer">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image" hidden>
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="lightbox-stage" id="lightbox-stage">
+            <img id="lightbox-img" class="lightbox-img" src="" alt="">
+        </div>
+
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image" hidden>
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <div class="lightbox-footer">
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+            <a id="lightbox-verify" class="lightbox-verify-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                <i class="fas fa-external-link-alt"></i> Verify Certificate
+            </a>
+        </div>
+    </div>
+    <footer id="contact" class="footer animate-on-scroll">
+        <div class="container">
+            <a class="home-link" href="index.html">
+                <i class="fas fa-home"></i> Home Pages
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
