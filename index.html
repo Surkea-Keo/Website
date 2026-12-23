@@ -7,14 +7,14 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="logopages.png" type="image/x-icon">
 </head>
 <body>
-    <!-- loading screen -->
+    <!-- Loading Screen -->
     <div id="loading-screen">
         <div class="progress-box">
             <div class="progress-bar" id="progress-bar"></div>
@@ -25,13 +25,15 @@
     <!-- Floating Navigation -->
     <nav class="navbar animate-on-scroll" aria-label="Primary navigation">
         <div class="nav-container">
-            <a href="#hero-header" class="nav-brand">SURKEA.WEBSITE</a>
+            <a href="#home-page" class="nav-brand">SURKEA.WEBSITE</a>
 
             <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
                 <i class="fas fa-bars" aria-hidden="true"></i>
             </button>
 
             <ul class="nav-links" id="nav-links">
+                <li><a href="about-me.html"><i class="fas fa-user"></i> <span>About me</span></a></li>
+                <li><a href="about-me.html#skills"><i class="fas fa-code"></i> <span>Skills & Hobbies</span></a></li>
                 <li><a href="#certifications"><i class="fas fa-certificate"></i> <span>Credentials</span></a></li>
                 <li><a href="#space"><i class="fas fa-rocket"></i> <span>Space</span></a></li>
                 <li><a href="#travel"><i class="fas fa-biking"></i> <span>Travel</span></a></li>
@@ -42,19 +44,17 @@
     </nav>
 
     <!-- Header & Hero Section -->
-    <header id="hero-header" class="hero-header">
+    <header id="home-page" class="home-page">
         <div class="grid-background"></div>
 
         <section id="home" class="hero-content">
             <div class="hero-text animate-on-scroll">
-                <h2 class="sub-heading">I'm</h2>
                 <h1 class="main-heading">Surkea Keo</h1>
-                <div class="divider"></div>
-                <p class="bio">
-                    Different from others, a creative person,<br>
-                    Interest in science, Sport, Video games, Movies, Music, Coding, Adventure, Survival, Astrophile, Sky Gazer, Space Enthusiast, Animal lover, Nature lover.
-                </p>
-
+                <div class="typing-card" aria-label="I'm a Developer, Designer, IT Student, Space Enthusiast, Sky Gazer, Cyclist, Adventurer, Gamer, and Nature Lover">
+                    <p class="typing-line" aria-hidden="true">
+                        I'm <span class="typing-text" id="typing-text"></span><span class="typing-cursor"></span>
+                    </p>
+                </div>
                 <div class="hero-socials">
                     <p class="social-label">Find me</p>
                     <div class="social-icons">
@@ -62,7 +62,7 @@
                         <a href="https://www.facebook.com/Surkea.keo" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                         <a href="https://www.tiktok.com/@surkea_keo?_r=1&_t=ZS-9AtUtoMq1v2" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
                         <a href="https://t.me/Surkea_Keo" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
-                        <a href="https://www.linkedin.com/in/surkea-keo-a32b79424/" aria-label="linkedin"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://www.linkedin.com/in/surkea-keo-a32b79424/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
                     </div>
                 </div>
             </div>
@@ -75,14 +75,14 @@
         </section>
     </header>
 
-    <!-- My certifications Section -->
+    <!-- My Certifications Section -->
     <section id="certifications" class="travel-section">
         <div class="container">
-            <h2 class="section-heading animate-on-scroll"><i class="fas fa-certificate"></i> Licenses & certifications</h2>
+            <h2 class="section-heading animate-on-scroll"><i class="fas fa-certificate"></i> Licenses &amp; certifications</h2>
 
             <div class="travel-card animate-on-scroll">
                 <div class="travel-img-wrapper">
-                    <img src="certification-linkedin-1.png" alt=" LinkedIn Learning Certificate" href="https://www.linkedin.com/learning/certificates/12d097da4aab926a9665b4b6889a037fc58a3cd47f101231173dc900d6bf7fa0?trk=share_certificate">
+                    <img src="certification-linkedin-1.png" alt="LinkedIn Learning Certificate" data-verify-url="https://www.linkedin.com/learning/certificates/12d097da4aab926a9665b4b6889a037fc58a3cd47f101231173dc900d6bf7fa0?trk=share_certificate">
                 </div>
                 <div class="travel-info">
                     <p><strong>LinkedIn Certification:</strong> Completed LinkedIn Learning’s Advanced Prompt Engineering Techniques course, demonstrating advanced skills in AI prompt design and optimization.</p>
@@ -125,10 +125,10 @@
         </div>
     </section>
 
-        <!-- Travel / Cycling Section -->
+    <!-- Travel / Cycling Section -->
     <section id="travel" class="travel-section">
         <div class="container">
-            <h2 class="section-heading animate-on-scroll"><i class="fas fa-compass"></i> Travel & Adventures</h2>
+            <h2 class="section-heading animate-on-scroll"><i class="fas fa-compass"></i> Travel &amp; Adventures</h2>
 
             <div class="travel-card animate-on-scroll">
                 <div class="travel-img-wrapper">
@@ -153,22 +153,22 @@
                     <img src="cycling-lomkod-lake.jpg" alt="Cycling to Lomkod Lake">
                 </div>
                 <div class="travel-info">
-                    <p>On 24 August 2025, I cycled from Krong Ban Lung to Lomkod lake. The distance was approximately 115 kilometers.</p>
+                    <p>On 24 August 2025, I cycled from Krong Banlung to Lomkod Lake. The distance was approximately 115 kilometers.</p>
                 </div>
-            </div> 
+            </div>
         </div>
     </section>
 
     <!-- FAQ Section -->
     <section id="faq" class="faq-section">
         <div class="container">
-            <h2 class="section-heading animate-on-scroll"><i class="fas fa-question-circle"></i> Frequently asked question</h2>
+            <h2 class="section-heading animate-on-scroll"><i class="fas fa-question-circle"></i> Frequently asked questions</h2>
 
             <div class="faq-accordion">
                 <div class="faq-item animate-on-scroll">
-                    <button class="faq-question">
+                    <button type="button" class="faq-question">
                         <span>How do you feel about having <br>your own website?</span>
-                        <div class="faq-icon"><i class="fas fa-chevron-down"></i></div>
+                        <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
                     </button>
                     <div class="faq-answer">
                         <p>It feels great to build a personal space on the web to document projects, cycling journeys, and astronomy milestones! 🚀</p>
@@ -176,9 +176,9 @@
                 </div>
 
                 <div class="faq-item animate-on-scroll">
-                    <button class="faq-question">
+                    <button type="button" class="faq-question">
                         <span>How did you make your own website?</span>
-                        <div class="faq-icon"><i class="fas fa-chevron-down"></i></div>
+                        <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
                     </button>
                     <div class="faq-answer">
                         <p>Built with clean HTML5, custom Claymorphism CSS3 styling, vanilla JavaScript, and modern layout practices.</p>
@@ -186,9 +186,9 @@
                 </div>
 
                 <div class="faq-item animate-on-scroll">
-                    <button class="faq-question">
+                    <button type="button" class="faq-question">
                         <span>Are you available for freelance projects?</span>
-                        <div class="faq-icon"><i class="fas fa-chevron-down"></i></div>
+                        <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
                     </button>
                     <div class="faq-answer">
                         <p>Currently, I am focusing on personal learning, coding practice, and personal software builds.</p>
@@ -196,9 +196,9 @@
                 </div>
 
                 <div class="faq-item animate-on-scroll">
-                    <button class="faq-question">
+                    <button type="button" class="faq-question">
                         <span>Can you make a website for me? <br>(My friend is gonna ask me)</span>
-                        <div class="faq-icon"><i class="fas fa-chevron-down"></i></div>
+                        <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
                     </button>
                     <div class="faq-answer">
                         <p>Not right now, as custom web engineering requires dedicated time and resources.</p>
@@ -221,7 +221,7 @@
                 <a href="https://www.facebook.com/Surkea.keo" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                 <a href="https://www.tiktok.com/@surkea_keo?_r=1&_t=ZS-9AtUtoMq1v2" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
                 <a href="https://t.me/Surkea_Keo" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
-                <a href="https://www.linkedin.com/in/surkea-keo-a32b79424/" aria-label="linkedin"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.linkedin.com/in/surkea-keo-a32b79424/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
             </div>
             <p class="copyright">&copy; 2026 Surkea Keo. All rights reserved.</p>
         </div>
