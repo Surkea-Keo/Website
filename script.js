@@ -315,12 +315,9 @@ if (typingEl) {
         'a Developer',
         'a Designer',
         'an IT Student',
-        'a Space Enthusiast',
         'a Sky Gazer',
         'a Cyclist',
-        'an Adventurer',
         'a Gamer',
-        'a Nature Lover'
     ];
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
