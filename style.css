@@ -231,7 +231,7 @@ body {
 .typing-card {
     display: flex;
     align-items: center;
-    width: 100%;
+    width: 85%;
     min-height: 82px;
     background-color: var(--card-clay);
     padding: 20px 28px;
@@ -977,8 +977,10 @@ body.lightbox-open {
     }
 
     .typing-card {
+        width: 80%;
         justify-content: center;
         text-align: center;
+        display: inline-block;
     }
 }
 
