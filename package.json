@@ -1,0 +1,23 @@
+{
+  "name": "surkea-website",
+  "version": "1.0.0",
+  "description": "Surkea Keo's personal website with Vercel Speed Insights integration",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Surkea-Keo/Website.git"
+  },
+  "keywords": ["personal-website", "portfolio", "speed-insights"],
+  "author": "Surkea Keo",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Surkea-Keo/Website/issues"
+  },
+  "homepage": "https://github.com/Surkea-Keo/Website#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
+  }
+}
